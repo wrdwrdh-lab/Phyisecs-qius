@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7867dc">
+<title>تحدي الفيزياء | فريقان</title>
+<style>
+:root{--purple:#7867dc;--pink:#f27fae;--blue:#58b6e8;--mint:#48b99a;--ink:#29304d;--muted:#707792}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px;background:radial-gradient(circle at 8% 10%,#ffe0ed 0 8%,transparent 9%),radial-gradient(circle at 94% 15%,#d9f3ff 0 10%,transparent 11%),linear-gradient(135deg,#fff8e9,#f0edff 55%,#e6f8ff);font-family:Tahoma,Arial,sans-serif;color:var(--ink);display:grid;place-items:center}
+main{width:min(780px,100%)}.card{background:#ffffffed;border:2px solid white;border-radius:28px;padding:clamp(18px,4vw,34px);box-shadow:0 18px 55px #5b4b8720}
+h1{font-size:clamp(25px,4vw,34px);margin:12px 0}h2{font-size:22px}p{font-size:16px;line-height:1.8;color:var(--muted)}
+.top,.row,.teams,.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.pill{background:#f1edff;color:#6957d9;border-radius:99px;padding:9px 14px;font-size:14px;font-weight:bold}
+.center{text-align:center}.team{flex:1;min-width:130px;padding:13px;border-radius:17px;text-align:center;font-weight:bold}.team.a{background:#ffe7f0;color:#b64e7b}.team.b{background:#e4f5ff;color:#287ca9}.team.active{outline:3px solid var(--purple);outline-offset:2px}.team strong{display:block;font-size:23px;margin-top:5px}
+.progress{height:9px;background:#eeeaf9;border-radius:20px;overflow:hidden;margin:18px 0 22px}.bar{height:100%;background:linear-gradient(90deg,var(--pink),var(--purple),var(--blue));transition:width .2s}
+.question{font-size:20px;line-height:1.8;margin:18px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{border:2px solid #e8e5f4;border-radius:17px;padding:15px;background:white;color:var(--ink);font-size:16px;text-align:right;cursor:pointer;min-height:58px;font-family:inherit;transition:.15s}.answer:hover:not(:disabled){border-color:var(--purple);background:#f8f6ff;transform:translateY(-2px)}.answer:disabled{cursor:default;opacity:1}.answer.correct{border-color:#38b88e;background:#e8fbf4}.answer.wrong{border-color:#f06d85;background:#fff0f3}
+.primary{border:0;border-radius:15px;padding:13px 24px;background:linear-gradient(110deg,var(--purple),#6e9cf4);color:white;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit;box-shadow:0 7px 16px #8172db35}.primary:disabled{opacity:.4;cursor:not-allowed}.secondary{border:2px solid #e8e5f4;border-radius:15px;padding:12px 18px;background:white;color:var(--ink);font-size:15px;cursor:pointer;font-family:inherit}.feedback{min-height:32px;font-weight:bold;margin:14px 0}.good{color:#15966f}.bad{color:#d94b68}.muted{font-size:14px;color:var(--muted)}.names{display:grid;gap:12px;max-width:430px;margin:22px auto}.name{padding:16px;border-radius:17px;background:linear-gradient(100deg,#ffe5ef,#eeeaff,#e4f7ff);font-size:19px;font-weight:bold}.trophy{font-size:55px}.rule{padding:14px;border-radius:16px;background:#f7f5ff;text-align:right;line-height:1.8;margin:15px 0}
+@media(max-width:520px){.answers{grid-template-columns:1fr}.question{font-size:19px}.answer{min-height:52px}.controls{align-items:stretch}.controls button{flex:1}}
+</style></head>
+<body><main><section class="card" id="app">
+<div class="top"><span class="pill">✦ تحدّي الفيزياء</span><span class="pill">منافسة فريقين</span></div>
+<div class="center"><div style="font-size:52px;margin-top:10px">⚡🏆⚡</div><h1>مين يفوز بتحدّي الفيزياء؟</h1><p>٢٠ سؤالًا لفيزياء ثالث ثانوي<br>تتناوب الفرق على الإجابة، ولكل إجابة صحيحة نقطة!</p>
+<div class="rule">🌸 الفريق الأول يجاوب عن السؤال الأول، ثم الفريق الثاني عن السؤال الثاني، وهكذا بالتناوب.<br>⭐ الأسئلة من ١ إلى ١٥ اختيار من متعدد، والأسئلة من ١٦ إلى ٢٠ صح أو خطأ.</div>
+<button class="primary" id="start">ابدأوا التحدّي</button></div></section></main>
+<script>
+const MC=[
+["ما وحدة قياس القوة في النظام الدولي؟",["الجول","النيوتن","الواط","الأمبير"],1],
+["إذا زادت كتلة جسم وبقي تسارعه ثابتًا، فإن القوة المحصلة:",["تقل","تزداد","تساوي صفرًا","لا تتغير"],1],
+["ما القانون الذي يعبّر عن العلاقة بين القوة والكتلة والتسارع؟",["قانون نيوتن الأول","قانون نيوتن الثاني","قانون نيوتن الثالث","قانون الجذب العام"],1],
+["ما وحدة قياس الطاقة؟",["النيوتن","الجول","المتر","الثانية"],1],
+["عندما تكون سرعة الجسم ثابتة، فإن تسارعه يساوي:",["صفرًا","واحدًا","يزداد","يقل"],0],
+["أي مما يلي كمية متجهة؟",["الزمن","الكتلة","الإزاحة","الطاقة"],2],
+["ما نوع الطاقة التي يمتلكها الجسم بسبب حركته؟",["طاقة وضع","طاقة حرارية","طاقة حركية","طاقة كيميائية"],2],
+["ما وحدة قياس القدرة؟",["الجول","الواط","النيوتن","الكولوم"],1],
+["إذا تضاعفت سرعة جسم، فإن طاقته الحركية تصبح:",["ضعفها","ثلاثة أضعاف","أربعة أضعاف","نصفها"],2],
+["ما الجهاز المستخدم لقياس شدة التيار الكهربائي؟",["الفولتميتر","الأميتر","الأوميتر","البارومتر"],1],
+["ما وحدة قياس المقاومة الكهربائية؟",["الفولت","الأمبير","الأوم","الواط"],2],
+["ما العلاقة الرياضية لقانون أوم؟",["V = IR","F = ma","P = W/t","W = Fd"],0],
+["أي الموجات التالية لا تحتاج إلى وسط مادي للانتقال؟",["الصوتية","المائية","الكهرومغناطيسية","الزلزالية"],2],
+["عند انتقال الضوء من الهواء إلى الماء فإنه:",["ينكسر","يتوقف","يختفي","يتحول إلى صوت"],0],
+["ما الجسيم الذي يحمل شحنة كهربائية سالبة؟",["البروتون","النيوترون","الإلكترون","النواة"],2]
+].map(x=>({q:x[0],opts:x[1],correct:x[2],type:"اختيار"}));
+const TF=[
+{q:"وحدة قياس القوة هي النيوتن.",opts:["صح","خطأ"],correct:0,type:"صح أو خطأ"},
+{q:"الصوت موجة كهرومغناطيسية لا تحتاج إلى وسط مادي.",opts:["صح","خطأ"],correct:1,type:"صح أو خطأ"},
+{q:"تزداد الطاقة الحركية بزيادة سرعة الجسم.",opts:["صح","خطأ"],correct:0,type:"صح أو خطأ"},
+{q:"يقاس فرق الجهد الكهربائي بوحدة الأمبير.",opts:["صح","خطأ"],correct:1,type:"صح أو خطأ"},
+{q:"الضوء يستطيع الانتقال في الفراغ.",opts:["صح","خطأ"],correct:0,type:"صح أو خطأ"}
+];
+const questions=[...MC,...TF],letters=["أ","ب","ج","د"];let i=0,scores=[0,0],locked=false,answered=0;
+const app=document.getElementById("app");
+function play(ok){try{const c=new(window.AudioContext||window.webkitAudioContext)(),t=c.currentTime;if(ok){[520,660,790,990].forEach((f,j)=>{let o=c.createOscillator(),g=c.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t+j*.105);g.gain.exponentialRampToValueAtTime(.13,t+j*.105+.02);g.gain.exponentialRampToValueAtTime(.0001,t+j*.105+.19);o.connect(g);g.connect(c.destination);o.start(t+j*.105);o.stop(t+j*.105+.21)})}else{let o=c.createOscillator(),g=c.createGain();o.type="square";o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(75,t+.32);g.gain.setValueAtTime(.1,t);g.gain.exponentialRampToValueAtTime(.0001,t+.34);o.connect(g);g.connect(c.destination);o.start();o.stop(t+.35)}}catch(e){}}
+function scoreHTML(){return `<div class="teams"><div class="team a ${i%2===0?'active':''}">🌸 الفريق الأول<strong>${scores[0]}</strong></div><div class="team b ${i%2===1?'active':''}">🩵 الفريق الثاني<strong>${scores[1]}</strong></div></div>`}
+function render(){locked=false;let q=questions[i],team=i%2;app.innerHTML=`<div class="top"><span class="pill">السؤال ${i+1} من ٢٠</span><span class="pill">${q.type}</span></div>${scoreHTML()}<div class="progress"><div class="bar" style="width:${i/20*100}%"></div></div><div class="muted">الدور على ${team===0?"🌸 الفريق الأول":"🩵 الفريق الثاني"}</div><div class="question">${i+1}. ${q.q}</div><div class="answers">${q.opts.map((a,j)=>`<button class="answer" data-i="${j}">${q.type==="اختيار"?letters[j]+". ":""}${a}</button>`).join("")}</div><div class="feedback" id="feedback" aria-live="polite"></div><div class="controls"><span class="muted">⭐ سؤال لكل فريق بالتناوب</span><button class="primary" id="next" disabled>${i===19?"النتيجة النهائية":"السؤال التالي"}</button></div>`;
+app.querySelectorAll(".answer").forEach(b=>b.onclick=()=>choose(+b.dataset.i));document.getElementById("next").onclick=()=>{if(i<19){i++;render()}else finish()}}
+function choose(n){if(locked)return;locked=true;answered++;let q=questions[i],ok=n===q.correct,team=i%2;if(ok)scores[team]++;play(ok);app.querySelectorAll(".answer").forEach((b,j)=>{b.disabled=true;if(j===q.correct)b.classList.add("correct");if(j===n&&!ok)b.classList.add("wrong")});let f=document.getElementById("feedback");f.className="feedback "+(ok?"good":"bad");f.textContent=ok?"👏 إجابة صحيحة! نقطة للفريق":"✗ إجابة غير صحيحة. الإجابة الصحيحة: "+q.opts[q.correct];document.querySelector(".teams").outerHTML=scoreHTML();document.getElementById("next").disabled=false}
+function finish(){let winner=scores[0]===scores[1]?"تعادل رائع!":scores[0]>scores[1]?"🌸 الفريق الأول فاز!":"🩵 الفريق الثاني فاز!";app.innerHTML=`<div class="center"><div class="trophy">🏆</div><h1>انتهى التحدّي!</h1><h2>${winner}</h2><div class="teams"><div class="team a">🌸 الفريق الأول<strong>${scores[0]} نقطة</strong></div><div class="team b">🩵 الفريق الثاني<strong>${scores[1]} نقطة</strong></div></div><p>أحسنتم جميعًا! شكرًا لمشاركتكم 💜</p><h2>إعداد الطالبات</h2><div class="names"><div class="name">🌸 سجى محمد</div><div class="name">💜 جوري سالم</div><div class="name">🩵 رهف فايز</div></div><button class="primary" id="again">إعادة اللعب</button></div>`;document.getElementById("again").onclick=()=>{i=0;scores=[0,0];answered=0;render()}}
+document.getElementById("start").onclick=()=>{i=0;scores=[0,0];answered=0;render()};
+</script></body></html>
